@@ -1,0 +1,102 @@
+:root {
+  --bg: #121212;
+  --fg: #e6e6e6;
+  --muted: #8a8a8a;
+  --line: #3a3a3a;
+  --accent: #e6e6e6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas.playing { cursor: none; }
+
+.hidden { display: none !important; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 18, 18, 0.82);
+  padding: 16px;
+}
+
+.panel {
+  width: min(640px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  border: 1.5px solid var(--fg);
+  border-radius: 6px;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.panel.small { width: min(380px, 100%); text-align: center; }
+
+h1, h2 { margin: 0 0 4px; font-weight: 600; letter-spacing: 0.02em; }
+.sub { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px 16px;
+}
+
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.field span { color: var(--muted); }
+.field.check { flex-direction: row; align-items: center; gap: 8px; }
+
+input[type="number"] {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font: inherit;
+}
+input[type="number"]:focus { outline: none; border-color: var(--fg); }
+input[type="checkbox"] { accent-color: var(--fg); width: 16px; height: 16px; }
+
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+.panel.small .actions { justify-content: center; }
+
+button {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 1.5px solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--fg); }
+button:hover { opacity: 0.85; }
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  pointer-events: none;
+}

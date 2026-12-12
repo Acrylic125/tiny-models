@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N-Player Pong</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="arena"></canvas>
+
+  <div id="hud" class="hidden">
+    <span id="hud-text"></span>
+    <span class="hint">Space pause · R restart · Esc menu</span>
+  </div>
+
+  <div id="menu" class="overlay">
+    <form id="settings" class="panel">
+      <h1>N-Player Pong</h1>
+      <p class="sub">A 2n-gon arena. Defend your goal. Last one standing wins.</p>
+      <div id="fields" class="grid"></div>
+      <div class="actions">
+        <button type="button" id="reset-defaults" class="ghost">Reset defaults</button>
+        <button type="submit">Play</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="banner" class="overlay hidden">
+    <div class="panel small">
+      <h2 id="banner-title"></h2>
+      <p id="banner-sub" class="sub"></p>
+      <div class="actions">
+        <button type="button" id="to-menu" class="ghost">Menu</button>
+        <button type="button" id="play-again">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
